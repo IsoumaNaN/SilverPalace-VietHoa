@@ -1,0 +1,16 @@
+{
+  "pak_name": "pakchunk999-VietHoa_999_P.pak",
+  "pak_size": 2843030,
+  "pak_sha256": "12274f63b867ed9592ac8f25170d510146f3d29137b385be1ded15490a567d91",
+  "encrypted": false,
+  "packed_data_files": 13,
+  "rows_vietnamese": 54991,
+  "rows_en_fallback": 0,
+  "rows_preserved_raw": 10684,
+  "unique_stats": {
+    "total_unique": 48297,
+    "translated_valid": 48297,
+    "missing": 0,
+    "invalid_rejected": 0
+  }
+}

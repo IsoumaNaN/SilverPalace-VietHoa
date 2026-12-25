@@ -1,0 +1,17 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ruff_cache/
+
+# Local raw translation build workspace & temp staging (contains raw game text dumps)
+work/
+stage_pak/
+*.tmp
+*.log
+
+# Per-machine launcher config
+launcher_config.json
+
+# Rust build artifacts
+tools/sp_pak_tool_src/target/

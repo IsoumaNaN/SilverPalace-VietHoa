@@ -1,0 +1,10 @@
+[package]
+name = "sp_pak_tool"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+repak = { git = "https://github.com/trumank/repak.git", features = ["compression", "encryption"] }
+aes = "0.8"
+hex = "0.4"
+walkdir = "2"
