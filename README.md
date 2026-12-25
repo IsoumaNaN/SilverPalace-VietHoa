@@ -1,6 +1,11 @@
 # Silver Palace — Bản Việt Hóa 100% (UE 5.4 PC Global)
 
+[![CI Verify](https://github.com/IsoumaNaN/SilverPalace-VietHoa/actions/workflows/ci.yml/badge.svg)](https://github.com/IsoumaNaN/SilverPalace-VietHoa/actions/workflows/ci.yml)
+[![Latest Release](https://img.shields.io/github/v/release/IsoumaNaN/SilverPalace-VietHoa?label=T%E1%BA%A3i%20b%E1%BA%A3n%20m%E1%BB%9Bi%20nh%E1%BA%A5t&color=d4af6a)](https://github.com/IsoumaNaN/SilverPalace-VietHoa/releases/latest)
+
 Bản Việt hóa hoàn chỉnh cho tựa game ARPG trinh thám thế giới mở **Silver Palace** (Unreal Engine 5.4 — PC Global), đi kèm **Mini Launcher giao diện đồ họa (PyQt6)**, bộ cài đặt 1 chạm bằng `.bat`, công cụ xác thực toàn vẹn UE5 Pak v11 và kiểm tra an toàn Anti-Ban.
+
+> **Tải nhanh bản đóng gói sẵn:** Vào trang [**Releases**](https://github.com/IsoumaNaN/SilverPalace-VietHoa/releases/latest) tải `SilverPalace-VietHoa-Full-v*.zip` (đủ Mini Launcher + file `.bat`) hoặc `SilverPalace-VietHoa-ModOnly-v*.zip` (chỉ thư mục `SpLocalContent`).
 
 ## Tính năng nổi bật
 - **Việt hóa 100% toàn bộ văn bản game (`48.297 / 48.297` chuỗi duy nhất — `54.991` dòng tiếng Việt, đối chiếu song ngữ EN + gốc ZH):**

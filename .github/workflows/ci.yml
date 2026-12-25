@@ -1,0 +1,37 @@
+name: CI Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo builds
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tools/sp_pak_tool_src
+
+      - name: Build sp_pak_tool from Rust source
+        shell: pwsh
+        run: |
+          cargo build --release --manifest-path tools/sp_pak_tool_src/Cargo.toml
+          Copy-Item tools/sp_pak_tool_src/target/release/sp_pak_tool.exe tools/sp_pak_tool.exe -Force
+
+      - name: Verify Python scripts, manifest, uplugin, and UE5 Pak v11
+        shell: pwsh
+        run: python scripts/ci_verify_and_package.py

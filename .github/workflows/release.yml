@@ -1,0 +1,82 @@
+name: Build & Publish Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine release tag
+        id: meta
+        shell: pwsh
+        run: |
+          if ("${{ github.event_name }}" -eq "workflow_dispatch") {
+            $tag = "${{ inputs.tag_name }}"
+          } else {
+            $tag = "${{ github.ref_name }}"
+          }
+          "tag=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          Write-Host "Release Tag: $tag"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo builds
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tools/sp_pak_tool_src
+
+      - name: Build reproducible sp_pak_tool.exe from source
+        shell: pwsh
+        run: |
+          cargo build --release --manifest-path tools/sp_pak_tool_src/Cargo.toml
+          Copy-Item tools/sp_pak_tool_src/target/release/sp_pak_tool.exe tools/sp_pak_tool.exe -Force
+
+      - name: Verify integrity and package release ZIPs
+        shell: pwsh
+        run: |
+          python scripts/ci_verify_and_package.py --package-tag "${{ steps.meta.outputs.tag }}" --out-dir release_out
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ steps.meta.outputs.tag }}"
+          $title = "Silver Palace Việt Hóa $tag"
+          $exists = gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag `
+              "release_out/SilverPalace-VietHoa-Full-$tag.zip" `
+              "release_out/SilverPalace-VietHoa-ModOnly-$tag.zip" `
+              "release_out/SHA256SUMS.txt" `
+              --clobber
+            gh release edit $tag --title $title --notes-file release_out/release_notes.md
+          } else {
+            gh release create $tag `
+              "release_out/SilverPalace-VietHoa-Full-$tag.zip" `
+              "release_out/SilverPalace-VietHoa-ModOnly-$tag.zip" `
+              "release_out/SHA256SUMS.txt" `
+              --title $title `
+              --notes-file release_out/release_notes.md
+          }

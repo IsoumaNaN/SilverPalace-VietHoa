@@ -7,6 +7,7 @@ __pycache__/
 # Local raw translation build workspace & temp staging (contains raw game text dumps)
 work/
 stage_pak/
+release_out/
 *.tmp
 *.log
 
